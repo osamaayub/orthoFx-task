@@ -1,126 +1,94 @@
-# 🦷 Orthofx Header & Hero Section Clone
+<h1 align="center">OrthoFX Landing Page Build</h1>
 
-A responsive clone of the Orthofx website’s header and hero section, built with **Next.js**, **Tailwind CSS**, and **shadcn/ui**.
+<p align="center">
+  A pixel-focused, responsive recreation of the OrthoFX clear aligner homepage, built as a front-end assessment with Next.js 15, React 19, Tailwind CSS 4 and shadcn/ui.
+</p>
 
----
+<p align="center">
+  <a href="https://ortho-fx-task.vercel.app"><strong>Live demo</strong></a>
+</p>
 
-## 📚 Table of Contents
-
-- [Features](#features)
-- [Installation](#installation)
-- [Usage](#usage)
-- [Dependencies](#dependencies)
-- [Configuration](#configuration)
-- [Project Structure](#project-structure)
-- [Troubleshooting](#troubleshooting)
-- [Contributors](#contributors)
-- [License](#license)
-
----
-
-## ✨ Features
-
-- **Next.js 14** — Modern React framework with SSR and API routes
-- **Tailwind CSS** — Utility-first, fully responsive design
-- **shadcn/ui** — Accessible, customizable React components
-- **Fully Responsive** — Works seamlessly on all devices
-- **Clean & Maintainable** — Organized structure and reusable code
+<p align="center">
+  <img alt="Next.js" src="https://img.shields.io/badge/Next.js-15-000000?logo=nextdotjs&logoColor=white" />
+  <img alt="React" src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white" />
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white" />
+  <img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white" />
+  <img alt="shadcn/ui" src="https://img.shields.io/badge/shadcn%2Fui-new--york-000000" />
+</p>
 
 ---
 
-## ⚙️ Installation
+## The task
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/yourusername/orthofx-header-hero-clone.git
-   cd orthofx-header-hero-clone
-   ```
+Rebuild the OrthoFX homepage from the live design: match the layout, type and spacing closely, and make every section work from a small phone up to a wide desktop.
 
-2. **Install dependencies:**
-   ```bash
-   npm install
-   # or
-   yarn install
-   ```
+## Sections built
 
-3. **Run the development server:**
-   ```bash
-   npm run dev
-   # or
-   yarn dev
-   ```
+| Section | Component | Notes |
+| --- | --- | --- |
+| Navbar | `components/navbar/navbar.tsx` | Fixed header with smooth-scroll links. Below the `xl` breakpoint it switches to a full-screen mobile menu with a blurred backdrop. |
+| Hero | `components/heroSection/heroSection.tsx` | Large display headline over a full-bleed background image, using `next/image` |
+| Trusted by patients | `components/paitentSection/patient.tsx` | Patient results with chart and photo panels in a two-column layout that stacks on mobile |
+| Lifestyle | `components/lifeStyle/lifeStyle.tsx` | Aligner product cards, rendered from data in `constants/` |
+| Consultation | `components/consultation/ConSultant.tsx` | "3 easy steps" cards, also data driven, next to a doctor image |
 
-4. **Open your browser:**  
-   Visit [http://localhost:3000](http://localhost:3000)
+## Implementation notes
 
----
+- **App Router** with one page (`app/page.tsx`) composing the five sections.
+- **Smooth scrolling:** the page passes a `handleSmoothScroll` handler to the navbar, which scrolls to each section's ID and offsets for the fixed header height.
+- **Content kept separate from markup:** card and step content live in `constants/index.ts`, so copy changes do not touch components.
+- **Typography:** Space Grotesk for body text and Baskervville for the serif accents, both loaded through `next/font/google` as CSS variables, so there are no layout shifts and no extra network requests to Google at runtime.
+- **shadcn/ui** (new-york style) supplies the `Button` component. A Radix-based `Sheet` is installed for a future slide-in menu. Classes are merged with `cn()` from `lib/utils.ts` (`clsx` plus `tailwind-merge`).
+- **Tailwind CSS 4** configured through `app/globals.css` and `@tailwindcss/postcss`, with no `tailwind.config` file.
 
-## 🚀 Usage
-
-- Edit `Header.tsx` and `HeroSection.tsx` in the `components/` directory.
-- Use Tailwind CSS utility classes to adjust styles and breakpoints.
-- Customize shadcn/ui components using props and Tailwind overrides.
-- Place custom images and assets inside the `public/` directory.
-
----
-
-## 📦 Dependencies
-
-- [Next.js](https://nextjs.org/) — React framework for SSR
-- [Tailwind CSS](https://tailwindcss.com/) — Utility-first CSS framework
-- [shadcn/ui](https://ui.shadcn.com/) — Accessible React components
-- TypeScript (optional, recommended)
-
----
-
-## 🛠️ Configuration
-
-- **Tailwind CSS:**  
-  Edit `tailwind.config.js` to customize themes, colors, and breakpoints.
-- **shadcn/ui:**  
-  See the `components/` folder for usage examples.
-- **Assets:**  
-  Place images in the `public/` directory for static serving.
-
----
-
-## 🗂️ Project Structure
+## Project structure
 
 ```
 .
+├── app/
+│   ├── layout.tsx       # Fonts and metadata
+│   ├── page.tsx         # Composes the sections
+│   └── globals.css      # Tailwind 4 setup and theme tokens
 ├── components/
-│   ├── Header.tsx
-│   ├── HeroSection.tsx
-├── pages/
-│   ├── index.tsx
-├── public/
-│   ├── logo.png
-│   ├── hero-bg.jpg
-├── styles/
-│   ├── globals.css
-├── tailwind.config.js
+│   ├── navbar/  heroSection/  paitentSection/  lifeStyle/  consultation/
+│   └── ui/              # shadcn/ui components
+├── constants/index.ts   # Card and step content
+├── lib/utils.ts         # cn() helper
+└── public/              # Images
 ```
 
----
+## Getting started
 
-## 🐞 Troubleshooting
+**Requirements:** Node.js 18.18 or newer.
 
-- **Next.js issues:**  
-  Check your version with `next -v`.
-- **Tailwind not applying:**  
-  Ensure `globals.css` includes Tailwind directives.
-- **shadcn/ui not rendering:**  
-  Verify correct imports and props.
+```bash
+git clone https://github.com/osamaayub/orthoFx-task.git
+cd orthoFx-task
+npm install
+npm run dev      # http://localhost:3000 (Turbopack)
+```
 
----
+| Script | Purpose |
+| --- | --- |
+| `npm run dev` | Development server with Turbopack |
+| `npm run build` | Production build |
+| `npm start` | Serve the production build |
+| `npm run lint` | ESLint with the Next.js config |
 
-## 👥 Contributors
+## Deployment
 
-Made with ❤️ by **Your Name**.  
-Contributions are welcome!
+Deployed on Vercel at [ortho-fx-task.vercel.app](https://ortho-fx-task.vercel.app).
 
----
+## Next steps
 
-## 📜 License
+- Replace the default "Generated by create next app" metadata with real title, description and Open Graph tags
+- Switch the lifestyle cards from a plain `<img>` to `next/image`, as the other sections already use
+- Add the remaining homepage sections and a footer
 
-This project is licensed under the MIT License.
+## Disclaimer
+
+This is an assessment and portfolio piece, not an official OrthoFX site. The OrthoFX name, product names and brand assets belong to OrthoFX.
+
+## Author
+
+**Osama Ayub**, Full-Stack Developer. [Portfolio](https://osamaayubdev.vercel.app) · [GitHub](https://github.com/osamaayub)
