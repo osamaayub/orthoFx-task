@@ -1,9 +1,10 @@
 "use client";
 
-import Image from "next/image";
-import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
+import Image from "next/image";
 import { useState, useEffect } from "react";
+
+import { Button } from "@/components/ui/button";
 
 export function HeroSection() {
   const [isContentVisible, setIsContentVisible] = useState(false);

@@ -1,9 +1,10 @@
 "use client"
 
+import { ChevronDown, Menu, X, User } from "lucide-react"
 import type React from "react"
 import { useState, useEffect } from "react" // Import useEffect
+
 import { Button } from "@/components/ui/button"
-import { ChevronDown, Menu, X, User } from "lucide-react"
 
 interface HeaderProps {
   handleSmoothScroll: (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => void
