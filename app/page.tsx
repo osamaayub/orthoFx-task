@@ -1,11 +1,12 @@
 "use client"
 
 import type React from "react"
-import { Navbar } from "@/components/navbar/navbar";
-import { HeroSection } from "@/components/heroSection/heroSection"
-import {TrustedSection} from "@/components/paitentSection/patient";
-import LifestyleSection from "@/components/lifeStyle/lifeStyle";
+
 import ConSultant from "@/components/consultation/ConSultant";
+import { HeroSection } from "@/components/heroSection/heroSection"
+import LifestyleSection from "@/components/lifeStyle/lifeStyle";
+import { Navbar } from "@/components/navbar/navbar";
+import {TrustedSection} from "@/components/paitentSection/patient";
 
 export default function OrthoFXHomepage() {
   // This function is passed to the Header component for smooth scrolling
